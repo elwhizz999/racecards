@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Racing Briefing — 2026-12-06</title>
+<style>
+:root { --bg:#0b1220; --card:#131c2e; --card2:#18233a; --line:#26334d; --text:#e6ecf5;
+  --muted:#8b9ab3; --accent:#5cc8ff; --good:#3ddc97; --warn:#f5b84b; --bad:#ff6b6b;
+  --chip:#1f2b44; --gold:#ffd166;
+  --model:#8b8cff; --market:#f2a65a; --respect:#2ec4b6; }
+@media (prefers-color-scheme: light) { :root { --bg:#f4f6fa; --card:#ffffff; --card2:#f0f3f8;
+  --line:#dde3ec; --text:#152033; --muted:#5f6d84; --accent:#0a7cc2; --good:#0f9d63;
+  --warn:#b77400; --bad:#d63a3a; --chip:#eaf0f7; --gold:#b98900;
+  --model:#5b5bd6; --market:#d9822b; --respect:#0e9384; } }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--text); font:15px/1.55 -apple-system, system-ui, "Segoe UI", sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+.top { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+.top-in, main { max-width:860px; margin:0 auto; padding:0 16px; }
+.top-in { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; }
+.brand { font-weight:700; letter-spacing:.2px; }
+.brand small { color:var(--muted); font-weight:500; margin-left:6px; }
+nav a { color:var(--muted); font-size:.85rem; margin-left:14px; }
+nav a:hover { color:var(--text); }
+h2 { scroll-margin-top:64px; font-size:.8rem; text-transform:uppercase; letter-spacing:1.2px; color:var(--muted);
+  margin:30px 0 12px; display:flex; align-items:baseline; gap:8px; }
+h2 .count { color:var(--text); }
+.intro { margin-top:20px; color:var(--muted); }
+.intro b { color:var(--text); font-weight:600; }
+.banner { margin-top:14px; padding:10px 14px; border-radius:10px; background:color-mix(in srgb, var(--warn) 15%, transparent);
+  border:1px solid color-mix(in srgb, var(--warn) 40%, transparent); color:var(--warn); font-size:.9rem; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; }
+/* picks */
+.pick { padding:18px; margin-bottom:12px; position:relative; overflow:hidden; }
+.pick::before { content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--gold); }
+.pick .race { color:var(--muted); font-size:.85rem; }
+.pick .name { font-size:1.45rem; font-weight:750; margin:2px 0 10px; letter-spacing:-.2px; }
+.stats { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:.88rem; }
+.stat b { display:block; font-size:1.05rem; font-variant-numeric:tabular-nums; }
+.stat span { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.6px; }
+.backers { margin-top:12px; display:flex; flex-wrap:wrap; gap:6px; }
+.quote { color:var(--muted); font-style:italic; font-size:.88rem; margin-top:8px; border-left:2px solid var(--line); padding-left:10px; }
+.pricenote { color:var(--muted); font-size:.78rem; margin-top:8px; }
+.empty { padding:18px; color:var(--muted); }
+/* chips */
+.chip { display:inline-flex; align-items:center; gap:4px; font-size:.75rem; padding:2px 9px; border-radius:999px;
+  background:var(--chip); border:1px solid transparent; white-space:nowrap; }
+.chip.ctx { background:transparent; border-color:var(--line); color:var(--muted); }
+.chip.trainer { background:transparent; border:1px dashed var(--muted); color:var(--text); }
+.chip.trainer em { color:var(--muted); font-style:normal; }
+.jake-notes { border-top:1px dashed var(--line); padding:8px 16px 12px; }
+.chip.jn-chip { background:transparent; border:1px dashed var(--muted); color:var(--text); }
+.jn-head { display:flex; align-items:center; gap:8px; }
+.jn-meta { color:var(--muted); font-size:.82rem; margin-top:4px; }
+.jn { margin-top:8px; }
+.jn-sum { font-size:.88rem; margin-top:4px; }
+.jn a { color:inherit; }
+.chip.star { background:color-mix(in srgb, var(--gold) 22%, transparent); color:var(--gold); font-weight:600; }
+.tag { font-size:.68rem; font-weight:700; letter-spacing:.6px; text-transform:uppercase; padding:2px 7px; border-radius:6px; }
+.tag.pick { background:var(--gold); color:#1b1400; }
+.tag.respect { background:color-mix(in srgb, var(--respect) 20%, transparent); color:var(--respect); }
+.tag.skip { background:color-mix(in srgb, var(--bad) 18%, transparent); color:var(--bad); }
+.tag.conflict { background:color-mix(in srgb, var(--warn) 20%, transparent); color:var(--warn); }
+.tag.consensus { background:color-mix(in srgb, var(--good) 18%, transparent); color:var(--good); }
+.tier { font-size:.7rem; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:1px 6px; }
+/* respected */
+.wl { padding:4px 0; }
+.wl-row { display:grid; grid-template-columns:34px 1fr auto; gap:10px; align-items:center; padding:10px 16px; border-top:1px solid var(--line); }
+.wl-row:first-child { border-top:0; }
+.wl-row .h { font-weight:600; }
+.wl-row .m { color:var(--muted); font-size:.8rem; }
+.wl-row .p { text-align:right; font-variant-numeric:tabular-nums; font-size:.85rem; }
+.wl-row .why { color:var(--respect); font-size:.78rem; }
+/* rank badge */
+.rk { width:30px; height:30px; border-radius:8px; display:grid; place-items:center; font-size:.78rem; font-weight:700;
+  background:var(--card2); color:var(--muted); border:1px solid var(--line); }
+.rk.r1 { background:var(--text); color:var(--bg); border-color:var(--text); }
+/* filters */
+.filters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.filters button { font:inherit; font-size:.8rem; padding:5px 12px; border-radius:999px; border:1px solid var(--line);
+  background:transparent; color:var(--muted); cursor:pointer; }
+.filters button.on { background:var(--text); color:var(--bg); border-color:var(--text); }
+.filters .sep { flex-basis:100%; height:0; }
+/* race cards */
+.race-card { margin-bottom:12px; overflow:hidden; }
+.rc-head { padding:12px 16px 10px; display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px; }
+.rc-time { font-weight:750; font-size:1.05rem; font-variant-numeric:tabular-nums; }
+.rc-course { font-weight:600; }
+.rc-name { color:var(--muted); font-size:.82rem; flex-basis:100%; }
+.rc-flags { display:flex; gap:6px; flex-wrap:wrap; margin-left:auto; }
+.rc-note { padding:0 16px 10px; color:var(--muted); font-size:.82rem; }
+.hz { display:grid; grid-template-columns:34px 1fr; gap:10px; padding:10px 16px; border-top:1px solid var(--line); }
+.hz-top { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+.hz-name { font-weight:600; }
+.bars { display:grid; grid-template-columns:52px 1fr 92px; align-items:center; gap:3px 8px; margin-top:6px; max-width:520px; }
+.bars .lbl { font-size:.7rem; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); }
+.bars .track { height:7px; border-radius:7px; background:var(--card2); overflow:hidden; }
+.bars .track i { display:block; height:100%; border-radius:7px; }
+.bars .model i { background:var(--model); } .bars .market i { background:var(--market); }
+.bars .lbl.model { color:var(--model); } .bars .lbl.market { color:var(--market); }
+.bars .num { font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.hz-value { font-size:.8rem; color:var(--muted); margin-left:auto; }
+.hz-num { color:var(--muted); font-size:.8rem; font-variant-numeric:tabular-nums; }
+.hz-num .v { font-weight:600; }
+.v.good { color:var(--good); } .v.poor { color:var(--muted); }
+.hz-tips { margin-top:6px; display:flex; flex-wrap:wrap; gap:5px; }
+.hz-quotes .quote { margin-top:6px; }
+.race-card.untipped .hz { display:none; }
+.race-card.untipped .rc-head { padding-bottom:12px; }
+.untipped-note { color:var(--muted); font-size:.78rem; }
+/* records */
+table { width:100%; border-collapse:collapse; font-size:.86rem; font-variant-numeric:tabular-nums; }
+th, td { padding:9px 12px; text-align:right; border-top:1px solid var(--line); }
+th:first-child, td:first-child { text-align:left; }
+th { color:var(--muted); font-weight:500; font-size:.75rem; text-transform:uppercase; letter-spacing:.6px; border-top:0; }
+td.small { color:var(--muted); }
+.neg { color:var(--bad); } .pos { color:var(--good); }
+.note { color:var(--muted); font-size:.8rem; padding:10px 14px; }
+.trainer { padding:14px 16px; margin-bottom:10px; }
+.trainer .who { font-weight:600; }
+.trainer .who small { color:var(--muted); font-weight:400; }
+.legend { padding:14px 16px; color:var(--muted); font-size:.85rem; }
+.legend li { margin:4px 0 4px 18px; }
+footer { color:var(--muted); font-size:.75rem; text-align:center; padding:30px 0 40px; }
+@media (max-width:520px) { nav { display:none; } .pick .name { font-size:1.25rem; } }
+</style></head>
+<body>
+<script>
+(function() {
+  var h = "9b36ddb03d0b4853ee17397a239ca4149aa6f2f3dc2fdaf4279691046db994ad";
+  if (localStorage.getItem("rc_auth") === h) return;
+  document.body.style.display = "none";
+  var p = prompt("Password:");
+  if (p) {
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(p)).then(function(buf) {
+      var hex = Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
+      if (hex === h) {
+        localStorage.setItem("rc_auth", h);
+        document.body.style.display = "";
+      } else {
+        document.body.innerHTML = "<h1 style=\'color:#f87171;text-align:center;margin-top:40vh\'>Wrong password</h1>";
+        document.body.style.display = "";
+      }
+    });
+  } else {
+    document.body.innerHTML = "<h1 style=\'color:#f87171;text-align:center;margin-top:40vh\'>Password required</h1>";
+    document.body.style.display = "";
+  }
+})();
+</script>
+<header class="top"><div class="top-in">
+  <div class="brand">Racing Briefing<small>Sunday 6 December 2026</small></div>
+  <nav><a href="#picks">Picks</a><a href="#respected">Respected</a><a href="#races">Races</a><a href="#records">Records</a></nav>
+</div></header>
+<main>
+  <p class="intro">22 races — <b>Cork, Huntingdon, Kelso</b> over jumps.
+    Tips found in 22 (ATR Expert View, ATR Watch Out For, Barone Racing, Racing Post Free Tips, Racing Post Punt Acca, Racing TV, Racing TV RaceiQ nap, freebets.com, racingahead, thatsagoal, tipmantips);
+    <b>20</b> with backing that counts.</p>
+  
+
+  <h2 id="picks">Picks <span class="count">3</span></h2>
+  
+    <article class="card pick">
+      <div class="race">1:55 · Cork · Coolmore N.H. Sires Luxembourg Irish EBF Mares Novice Steeplechase (Grade 2)</div>
+      <div class="name">La Note Verte <span class="tier">Tier 3</span></div>
+      <div class="stats">
+        <div class="stat"><span>Model</span><b>R1 · 63%</b></div>
+        <div class="stat"><span>Fair price</span><b>1.59</b></div>
+        <div class="stat"><span>Best price</span><b>4.50</b></div>
+        <div class="stat"><span>Price ÷ fair</span><b><span class="v good">2.83×</span></b></div>
+      </div>
+      <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">63% · fair 1.59</span><span class="lbl market">Market</span><span class="track market"><i style="width:35%"></i></span><span class="num">22% · best 4.50</span></div>
+      <div class="backers"><span class="chip ctx">ATR Watch Out For</span><span class="chip">Racing Post Free Tips</span><span class="chip">tipmantips</span></div>
+      <div class="quote">“Lucky 15” — tipmantips</div>
+      <div class="pricenote">Price: single-source (gg best-of-book)</div>
+    </article>
+    <article class="card pick">
+      <div class="race">3:00 · Huntingdon · Sky Bet Peterborough Steeple Chase (Grade 2) (GBB Race)</div>
+      <div class="name">Blueking d&#x27;Oroux <span class="tier">Tier 3</span></div>
+      <div class="stats">
+        <div class="stat"><span>Model</span><b>R1 · 44%</b></div>
+        <div class="stat"><span>Fair price</span><b>2.28</b></div>
+        <div class="stat"><span>Best price</span><b>5.50</b></div>
+        <div class="stat"><span>Price ÷ fair</span><b><span class="v good">2.41×</span></b></div>
+      </div>
+      <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">44% · fair 2.28</span><span class="lbl market">Market</span><span class="track market"><i style="width:41%"></i></span><span class="num">18% · best 5.50</span></div>
+      <div class="backers"><span class="chip">Racing TV</span></div>
+      <div class="quote">“value vs Lulamba&#x27;s jumping/fitness” — Racing TV</div>
+      <div class="pricenote">Price: single-source (gg best-of-book)</div>
+    </article>
+    <article class="card pick">
+      <div class="race">11:55 · Cork · Irish Stallion Farms EBF Fillies Academy Hurdle</div>
+      <div class="name">Glenageary <span class="tier">Tier 3</span></div>
+      <div class="stats">
+        <div class="stat"><span>Model</span><b>R1 · 64%</b></div>
+        <div class="stat"><span>Fair price</span><b>1.55</b></div>
+        <div class="stat"><span>Best price</span><b>2.50</b></div>
+        <div class="stat"><span>Price ÷ fair</span><b><span class="v good">1.61×</span></b></div>
+      </div>
+      <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">64% · fair 1.55</span><span class="lbl market">Market</span><span class="track market"><i style="width:62%"></i></span><span class="num">40% · best 2.50</span></div>
+      <div class="backers"><span class="chip">thatsagoal</span></div>
+      <div class="quote">“NB” — thatsagoal</div>
+      <div class="pricenote">Price: single-source (gg best-of-book)</div>
+    </article>
+
+  <h2 id="respected">Respected <span class="count">8</span></h2>
+  <div class="card wl">
+      <div class="wl-row">
+        <div class="rk">R2</div>
+        <div><div class="h">Stride On</div>
+          <div class="m">2:45 Kelso · Racing Post Free Tips, freebets.com, racingahead, thatsagoal, tipmantips</div>
+          <div class="why">price 3.25 is under 1.10× fair (3.33)</div></div>
+        <div class="p">3.25<br><span class="v ">0.98×</span></div>
+      </div>
+      <div class="wl-row">
+        <div class="rk">R2</div>
+        <div><div class="h">Zanoosh</div>
+          <div class="m">1:55 Cork · Barone Racing, Racing Post Punt Acca, Racing TV, thatsagoal</div>
+          <div class="why">another pick in this race</div></div>
+        <div class="p">1.91<br><span class="v poor">0.38×</span></div>
+      </div>
+      <div class="wl-row">
+        <div class="rk r1">R1</div>
+        <div><div class="h">La Luna Artista</div>
+          <div class="m">2:20 Huntingdon · Racing Post Punt Acca, racingahead</div>
+          </div>
+        <div class="p">3.25<br><span class="v good">1.37×</span></div>
+      </div>
+      <div class="wl-row">
+        <div class="rk">R3</div>
+        <div><div class="h">Lulamba</div>
+          <div class="m">3:00 Huntingdon · freebets.com, racingahead</div>
+          <div class="why">another pick in this race</div></div>
+        <div class="p">1.67<br><span class="v poor">0.14×</span></div>
+      </div>
+      <div class="wl-row">
+        <div class="rk">R3</div>
+        <div><div class="h">Grozni</div>
+          <div class="m">1:40 Kelso · freebets.com, racingahead</div>
+          <div class="why">model ranks it 3th</div></div>
+        <div class="p">6.50<br><span class="v ">0.97×</span></div>
+      </div>
+      <div class="wl-row">
+        <div class="rk">R3</div>
+        <div><div class="h">Norman Fletcher</div>
+          <div class="m">2:10 Kelso · Racing Post Free Tips, racingahead</div>
+          <div class="why">model ranks it 3th</div></div>
+        <div class="p">5.00<br><span class="v poor">0.63×</span></div>
+      </div>
+      <div class="wl-row">
+        <div class="rk r1">R1</div>
+        <div><div class="h">The Wager</div>
+          <div class="m">12:55 Cork · Barone Racing</div>
+          <div class="why">price 2.50 is under 1.10× fair (7.58)</div></div>
+        <div class="p">2.50<br><span class="v poor">0.33×</span></div>
+      </div>
+      <div class="wl-row">
+        <div class="rk r1">R1</div>
+        <div><div class="h">Nobody Told Me</div>
+          <div class="m">12:15 Huntingdon · thatsagoal</div>
+          <div class="why">price 2.10 is under 1.10× fair (2.00)</div></div>
+        <div class="p">2.10<br><span class="v ">1.05×</span></div>
+      </div></div>
+
+  <h2 id="races">Races <span class="count" id="race-count">22</span></h2>
+  <div class="filters"><button data-course-btn="all" class="on">All meetings</button><button data-course-btn="Kelso">Kelso</button><button data-course-btn="Huntingdon">Huntingdon</button><button data-course-btn="Cork">Cork</button><span class="sep"></span><button id="tipped-toggle" class="on">Races with backing</button></div>
+  
+    <article class="card race-card" data-course="Kelso" data-tipped="0">
+      <div class="rc-head">
+        <span class="rc-time">12:05</span><span class="rc-course">Kelso</span>
+        <span class="tier">NH · 14 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">Alan Clarkson Big Birthday Celebration &#x27;National Hunt&#x27; Maiden Hurdle Race (GBB Race)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Attin</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.44×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:43%"></i></span><span class="num">33% · fair 3.05</span><span class="lbl market">Market</span><span class="track market"><i style="width:100%"></i></span><span class="num">75% · best 1.33</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Close House</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.83×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:25%"></i></span><span class="num">19% · fair 5.18</span><span class="lbl market">Market</span><span class="track market"><i style="width:14%"></i></span><span class="num">11% · best 9.50</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Cool Off</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.77×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:8%"></i></span><span class="num">6% · fair 15.53</span><span class="lbl market">Market</span><span class="track market"><i style="width:11%"></i></span><span class="num">8% · best 12.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Camden Bard</b></div>
+          <div class="jn-meta">Stable tour · 26 Nov</div>
+          <div class="jn-sum">Back from injury, working nicely; novice hurdling, yard looking forward to him.</div><div class="quote">“He’s up and in full work now and does everything very nicely.” — Michael Scudamore</div>
+          <div class="pricenote"><a href="https://www.attheraces.com/stable-tours/lucinda-russell-and-michael-scudamore-tour" rel="noopener" target="_blank">attheraces.com · Lucinda Russell and Michael Scudamore Tour | At The Races</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+    <article class="card race-card" data-course="Huntingdon" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">12:15</span><span class="rc-course">Huntingdon</span>
+        <span class="tier">NH · 6 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">Sky Bet For The Fans Conditional Jockeys&#x27; Handicap Hurdle Race</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Nobody Told Me</span><span class="tag respect">Respect</span>
+            <span class="hz-value">price ÷ fair <span class="v ">1.05×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">50% · fair 2.00</span><span class="lbl market">Market</span><span class="track market"><i style="width:95%"></i></span><span class="num">48% · best 2.10</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">thatsagoal</span></div>
+          <div class="hz-quotes"><div class="quote">“NB” — thatsagoal</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">A Good Yomp</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.27×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:33%"></i></span><span class="num">17% · fair 5.92</span><span class="lbl market">Market</span><span class="track market"><i style="width:26%"></i></span><span class="num">13% · best 7.50</span></div>
+          <div class="hz-tips"><span class="chip">tipmantips</span></div>
+          <div class="hz-quotes"><div class="quote">“Lucky 15” — tipmantips</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Molly&#x27;s Lad</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.61×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:30%"></i></span><span class="num">15% · fair 6.52</span><span class="lbl market">Market</span><span class="track market"><i style="width:49%"></i></span><span class="num">25% · best 4.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R5</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Easter Icon</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.66×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:10%"></i></span><span class="num">5% · fair 19.84</span><span class="lbl market">Market</span><span class="track market"><i style="width:15%"></i></span><span class="num">8% · best 13.00</span></div>
+          <div class="hz-tips"><span class="chip">thatsagoal</span></div>
+          <div class="hz-quotes"><div class="quote">“value e/w” — thatsagoal</div></div>
+        </div>
+      </div>
+    </article>
+    <article class="card race-card" data-course="Cork" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">12:25</span><span class="rc-course">Cork</span>
+        <span class="tier">NH · 23 ran</span>
+        <span class="rc-flags"><span class="tag skip">Skip</span></span>
+        <span class="rc-name">BAR 1 Betting Maiden Hurdle (Div I)</span>
+      </div>
+      <div class="rc-note">23-runner field with no convergence</div>
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Bon Bon Fizz</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.51×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:50%"></i></span><span class="num">23% · fair 4.35</span><span class="lbl market">Market</span><span class="track market"><i style="width:100%"></i></span><span class="num">45% · best 2.20</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Coral Sunset</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.55×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:30%"></i></span><span class="num">14% · fair 7.29</span><span class="lbl market">Market</span><span class="track market"><i style="width:55%"></i></span><span class="num">25% · best 4.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">She&#x27;stakingchances</span>
+            <span class="hz-value">price ÷ fair <span class="v good">5.31×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:14%"></i></span><span class="num">7% · fair 15.26</span><span class="lbl market">Market</span><span class="track market"><i style="width:2%"></i></span><span class="num">1% · best 81.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R11</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Granite Bay</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.13×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:6%"></i></span><span class="num">3% · fair 33.36</span><span class="lbl market">Market</span><span class="track market"><i style="width:50%"></i></span><span class="num">23% · best 4.33</span></div>
+          <div class="hz-tips"><span class="chip">Barone Racing</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+    </article>
+    <article class="card race-card" data-course="Kelso" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">12:35</span><span class="rc-course">Kelso</span>
+        <span class="tier">NH · 11 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">EBF Mares&#x27; &#x27;National Hunt&#x27; Novices&#x27; Hurdle Race (EBF Mares&#x27; NH Novices&#x27; Hurdle Series Qualifier) (GBB Race)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Divine Diva</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.71×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:70%"></i></span><span class="num">26% · fair 3.89</span><span class="lbl market">Market</span><span class="track market"><i style="width:100%"></i></span><span class="num">36% · best 2.75</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span><span class="chip">thatsagoal</span></div>
+          <div class="hz-quotes"><div class="quote">“NAP” — thatsagoal</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Double Annie</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.62×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:42%"></i></span><span class="num">15% · fair 6.47</span><span class="lbl market">Market</span><span class="track market"><i style="width:68%"></i></span><span class="num">25% · best 4.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Clovelly Charm</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.55×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:37%"></i></span><span class="num">14% · fair 7.30</span><span class="lbl market">Market</span><span class="track market"><i style="width:68%"></i></span><span class="num">25% · best 4.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">tipmantips</span></div>
+          <div class="hz-quotes"><div class="quote">“Lucky 15” — tipmantips</div></div>
+        </div>
+      </div>
+    </article>
+    <article class="card race-card" data-course="Huntingdon" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">12:45</span><span class="rc-course">Huntingdon</span>
+        <span class="tier">NH · 10 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">Sky Bet Build A Bet Maiden Hurdle Race (GBB Race)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Red Acres Max</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.72×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:71%"></i></span><span class="num">44% · fair 2.26</span><span class="lbl market">Market</span><span class="track market"><i style="width:100%"></i></span><span class="num">62% · best 1.62</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">thatsagoal</span></div>
+          <div class="hz-quotes"><div class="quote">“NAP” — thatsagoal</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Coconut Man</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.74×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:18%"></i></span><span class="num">11% · fair 8.79</span><span class="lbl market">Market</span><span class="track market"><i style="width:24%"></i></span><span class="num">15% · best 6.50</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Clondaw Buster</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">—</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:13%"></i></span><span class="num">8% · fair 12.15</span><span class="lbl market">Market</span><span class="track market"><i style="width:0%"></i></span><span class="num">— · best —</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R4</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Moments Away</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.33×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:13%"></i></span><span class="num">8% · fair 12.30</span><span class="lbl market">Market</span><span class="track market"><i style="width:40%"></i></span><span class="num">25% · best 4.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R5</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">The Mad Poet</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.32×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:12%"></i></span><span class="num">8% · fair 12.92</span><span class="lbl market">Market</span><span class="track market"><i style="width:9%"></i></span><span class="num">6% · best 17.00</span></div>
+          <div class="hz-tips"><span class="chip">thatsagoal</span></div>
+          <div class="hz-quotes"><div class="quote">“value e/w” — thatsagoal</div></div>
+        </div>
+      </div>
+    </article>
+    <article class="card race-card" data-course="Cork" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">12:55</span><span class="rc-course">Cork</span>
+        <span class="tier">NH · 23 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">BAR 1 Betting Maiden Hurdle (Div II)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">The Wager</span><span class="tag respect">Respect</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.33×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:29%"></i></span><span class="num">13% · fair 7.58</span><span class="lbl market">Market</span><span class="track market"><i style="width:90%"></i></span><span class="num">40% · best 2.50</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">Barone Racing</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Flick Of The Wrist</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.12×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:22%"></i></span><span class="num">10% · fair 9.79</span><span class="lbl market">Market</span><span class="track market"><i style="width:20%"></i></span><span class="num">9% · best 11.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Broadway Ted</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.22×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:22%"></i></span><span class="num">10% · fair 10.22</span><span class="lbl market">Market</span><span class="track market"><i style="width:100%"></i></span><span class="num">44% · best 2.25</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>The Wager</b></div>
+          <div class="jn-meta">Pre-race · 2 days ago</div>
+          <div class="jn-sum">Rider expects hurdling debut to bring improvement after a disappointing Punchestown run.</div><div class="quote">“I think a jump in front of him will bring about a bit of improvement.” — Paul Townend</div>
+          <div class="pricenote"><a href="https://blog.betway.com/horse-racing/paul-townend-kargese-headlines-my-four-sunday-rides-at-cork/" rel="noopener" target="_blank">Betway · Paul Townend</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>The Wager</b></div>
+          <div class="jn-meta">Pre-race · yesterday</div>
+          <div class="jn-sum">Yard rates him a good jumper with bumper form pointing to a strong hurdling debut.</div><div class="quote">“He&#x27;s a good jumper and his bumper form suggests he should be a major player here.” — Yard</div>
+          <div class="pricenote"><a href="https://wpmullins.com/cork-6th-december/" rel="noopener" target="_blank">Willie Mullins (runners)</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+    <article class="card race-card" data-course="Kelso" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">1:10</span><span class="rc-course">Kelso</span>
+        <span class="tier">NH · 16 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">CSY Architects Handicap Hurdle Race (Go North Brindisi Breeze Series Qualifier)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Hourman</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.81×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:80%"></i></span><span class="num">20% · fair 4.96</span><span class="lbl market">Market</span><span class="track market"><i style="width:100%"></i></span><span class="num">25% · best 4.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span><span class="chip">freebets.com</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Lets Mingle</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.95×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:70%"></i></span><span class="num">18% · fair 5.64</span><span class="lbl market">Market</span><span class="track market"><i style="width:36%"></i></span><span class="num">9% · best 11.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Trolley Boy</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.95×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:60%"></i></span><span class="num">15% · fair 6.65</span><span class="lbl market">Market</span><span class="track market"><i style="width:30%"></i></span><span class="num">8% · best 13.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R5</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Eloi Du Puy</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.63×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:22%"></i></span><span class="num">6% · fair 17.79</span><span class="lbl market">Market</span><span class="track market"><i style="width:13%"></i></span><span class="num">3% · best 29.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+    </article>
+    <article class="card race-card" data-course="Huntingdon" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">1:18</span><span class="rc-course">Huntingdon</span>
+        <span class="tier">NH · 16 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">Sky Bet Acca Freeze Novices&#x27; Hurdle Race (GBB Race)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Forthfactor</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.55×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:54%"></i></span><span class="num">35% · fair 2.86</span><span class="lbl market">Market</span><span class="track market"><i style="width:100%"></i></span><span class="num">64% · best 1.57</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">Racing Post Punt Acca</span></div>
+          <div class="hz-quotes"><div class="quote">“one to consider” — Racing Post Punt Acca</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Feel Gut</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.30×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:19%"></i></span><span class="num">13% · fair 7.89</span><span class="lbl market">Market</span><span class="track market"><i style="width:65%"></i></span><span class="num">42% · best 2.38</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span><span class="chip">Racing TV</span></div>
+          <div class="hz-quotes"><div class="quote">“best bet of the day” — Racing TV</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Lightning Tiger</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.92×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:15%"></i></span><span class="num">10% · fair 10.28</span><span class="lbl market">Market</span><span class="track market"><i style="width:16%"></i></span><span class="num">11% · best 9.50</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Looking For Eight</b></div>
+          <div class="jn-meta">Stewards · 13 days ago</div>
+          <div class="jn-sum">Pulled up making a respiratory noise; possible wind op candidate.</div><div class="quote">“Following the race, Sarah-Jayne Davies reported that LOOKING FOR EIGHT (FR), which was pulled up, had made a respiratory noise.” — Sarah-Jayne Davies</div>
+          <div class="pricenote"><a href="https://crate.horseracing.software/stewardsreport/?fixtureId=22108&amp;year=2026#d07134ebda1aef2b" rel="noopener" target="_blank">BHA stewards&#x27; report · Bangor-on-Dee</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Burk Flight</b></div>
+          <div class="jn-meta">Pre-race · 10 days ago</div>
+          <div class="jn-sum">Jockey sees him as a handicap type; two more runs needed for a mark, so may not show much yet.</div><div class="quote">“I think he is a horse who is going to need handicaps to be seen at his best.” — Sean Bowen</div>
+          <div class="pricenote"><a href="https://www.coral.co.uk/en/news/sean-bowen-friday-rides-blog-november-27-2026/" rel="noopener" target="_blank">coral.co.uk · Sean Bowen Friday rides blog - November 27, 2026</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+    <article class="card race-card" data-course="Cork" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">1:25</span><span class="rc-course">Cork</span>
+        <span class="tier">NH · 9 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">Joe Buckley Construction Stayers Novice Hurdle (Grade 3)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Emerald Enigma</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.74×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:96%"></i></span><span class="num">39% · fair 2.58</span><span class="lbl market">Market</span><span class="track market"><i style="width:55%"></i></span><span class="num">22% · best 4.50</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Theflyingking</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.40×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:39%"></i></span><span class="num">16% · fair 6.28</span><span class="lbl market">Market</span><span class="track market"><i style="width:100%"></i></span><span class="num">40% · best 2.50</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">Barone Racing</span></div>
+          <div class="hz-quotes"><div class="quote">“NAP” — Barone Racing</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Captains Speech</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.69×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:28%"></i></span><span class="num">11% · fair 8.75</span><span class="lbl market">Market</span><span class="track market"><i style="width:41%"></i></span><span class="num">17% · best 6.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Theflyingking</b></div>
+          <div class="jn-meta">Post-race · 2 wks ago</div>
+          <div class="jn-sum">Trainer expects him to stay further, pointing to a longer trip ahead.</div><div class="quote">“I&#x27;d say he&#x27;ll get further as well.” — Gordon Elliott</div>
+          <div class="pricenote"><a href="https://www.irishracing.com/news/daboya-lands-listed-hurdle-success-at-punchestown/268784" rel="noopener" target="_blank">Irish Racing</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Emerald Enigma</b></div>
+          <div class="jn-meta">Pre-race · 2 days ago</div>
+          <div class="jn-sum">Rider believes the step up to three miles will suit her in the Stayers Novice Hurdle.</div><div class="quote">“I think the step up to three miles will suit Emerald Enigma” — Paul Townend</div>
+          <div class="pricenote"><a href="https://blog.betway.com/horse-racing/paul-townend-kargese-headlines-my-four-sunday-rides-at-cork/" rel="noopener" target="_blank">Betway · Paul Townend</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+    <article class="card race-card" data-course="Kelso" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">1:40</span><span class="rc-course">Kelso</span>
+        <span class="tier">NH · 10 ran</span>
+        <span class="rc-flags"><span class="tag conflict">Experts vs model</span><span class="tag consensus">Consensus: Grozni</span></span>
+        <span class="rc-name">Bruce Farms Scottish Borders National Handicap Steeple Chase (GBB Race)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Golden Point</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.35×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">34% · fair 2.96</span><span class="lbl market">Market</span><span class="track market"><i style="width:73%"></i></span><span class="num">25% · best 4.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">Racing TV RaceiQ nap</span></div>
+          <div class="hz-quotes"><div class="quote">“RaceiQ nap; Jump Index 6.8, won last 3 at Kelso” — Racing TV RaceiQ nap</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Young Jack</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.42×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:44%"></i></span><span class="num">15% · fair 6.71</span><span class="lbl market">Market</span><span class="track market"><i style="width:31%"></i></span><span class="num">11% · best 9.50</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Grozni</span><span class="tag respect">Respect</span>
+            <span class="hz-value">price ÷ fair <span class="v ">0.97×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:43%"></i></span><span class="num">15% · fair 6.73</span><span class="lbl market">Market</span><span class="track market"><i style="width:45%"></i></span><span class="num">15% · best 6.50</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span><span class="chip">freebets.com</span><span class="chip">racingahead</span></div>
+          <div class="hz-quotes"><div class="quote">“each-way” — freebets.com</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R4</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Blakey Boy</span>
+            <span class="hz-value">price ÷ fair <span class="v ">0.96×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:33%"></i></span><span class="num">11% · fair 8.84</span><span class="lbl market">Market</span><span class="track market"><i style="width:34%"></i></span><span class="num">12% · best 8.50</span></div>
+          <div class="hz-tips"><span class="chip">freebets.com</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R7</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Brucejack</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.57×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:16%"></i></span><span class="num">6% · fair 17.42</span><span class="lbl market">Market</span><span class="track market"><i style="width:29%"></i></span><span class="num">10% · best 10.00</span></div>
+          <div class="hz-tips"><span class="chip">Racing Post Free Tips</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Golden Point</b></div>
+          <div class="jn-meta">Stable tour · 26 Nov</div>
+          <div class="jn-sum">Borders National target; wants better ground.</div><div class="jn-meta">Target: Borders National, Kelso</div><div class="quote">“She wouldn’t want the ground to get too soft as she seems to bounce off better ground.” — Michael Scudamore</div>
+          <div class="pricenote"><a href="https://www.attheraces.com/stable-tours/lucinda-russell-and-michael-scudamore-tour" rel="noopener" target="_blank">attheraces.com · Lucinda Russell and Michael Scudamore Tour | At The Races</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Whistle Stop Tour</b></div>
+          <div class="jn-meta">Stable tour · 26 Nov</div>
+          <div class="jn-sum">Stayer for extended chases, prefers better ground.</div><div class="quote">“He’s another who I think will stay very well and probably likes better ground.” — Michael Scudamore</div>
+          <div class="pricenote"><a href="https://www.attheraces.com/stable-tours/lucinda-russell-and-michael-scudamore-tour" rel="noopener" target="_blank">attheraces.com · Lucinda Russell and Michael Scudamore Tour | At The Races</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+    <article class="card race-card" data-course="Huntingdon" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">1:48</span><span class="rc-course">Huntingdon</span>
+        <span class="tier">NH · 11 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">Sky Bet Extra Places Handicap Steeple Chase (GBB Race)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Two To Tango</span>
+            <span class="hz-value">price ÷ fair <span class="v good">2.22×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">25% · fair 4.06</span><span class="lbl market">Market</span><span class="track market"><i style="width:45%"></i></span><span class="num">11% · best 9.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Ignore The Door</span>
+            <span class="hz-value">price ÷ fair <span class="v ">1.08×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:67%"></i></span><span class="num">17% · fair 6.03</span><span class="lbl market">Market</span><span class="track market"><i style="width:62%"></i></span><span class="num">15% · best 6.50</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Fern Hill</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.28×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:64%"></i></span><span class="num">16% · fair 6.27</span><span class="lbl market">Market</span><span class="track market"><i style="width:50%"></i></span><span class="num">12% · best 8.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span><span class="chip">tipmantips</span></div>
+          <div class="hz-quotes"><div class="quote">“Dark Horse” — tipmantips</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R4</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Mr McWhinny</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.74×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:46%"></i></span><span class="num">11% · fair 8.75</span><span class="lbl market">Market</span><span class="track market"><i style="width:62%"></i></span><span class="num">15% · best 6.50</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Harrys Hope</b></div>
+          <div class="jn-meta">Stewards · 12 days ago</div>
+          <div class="jn-sum">Finished lame right-hind; excuse and fitness doubt.</div><div class="quote">“Following the race, the Veterinary Officer reported that HARRYS HOPE (IRE), unplaced, finished lame right-hind.” — Stewards</div>
+          <div class="pricenote"><a href="https://crate.horseracing.software/stewardsreport/?fixtureId=1646&amp;year=2026#0cd8482fed8d0ec1" rel="noopener" target="_blank">BHA stewards&#x27; report · Southwell</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+    <article class="card race-card" data-course="Cork" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">1:55</span><span class="rc-course">Cork</span>
+        <span class="tier">NH · 6 ran</span>
+        <span class="rc-flags"><span class="tag conflict">Experts vs model</span><span class="tag consensus">Consensus: Zanoosh</span></span>
+        <span class="rc-name">Coolmore N.H. Sires Luxembourg Irish EBF Mares Novice Steeplechase (Grade 2)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">La Note Verte</span><span class="tag pick">Pick</span>
+            <span class="hz-value">price ÷ fair <span class="v good">2.83×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">63% · fair 1.59</span><span class="lbl market">Market</span><span class="track market"><i style="width:35%"></i></span><span class="num">22% · best 4.50</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span><span class="chip">Racing Post Free Tips</span><span class="chip">tipmantips</span></div>
+          <div class="hz-quotes"><div class="quote">“Lucky 15” — tipmantips</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Zanoosh</span><span class="tag respect">Respect</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.38×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:32%"></i></span><span class="num">20% · fair 4.97</span><span class="lbl market">Market</span><span class="track market"><i style="width:83%"></i></span><span class="num">52% · best 1.91</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">Barone Racing</span><span class="chip">Racing Post Punt Acca</span><span class="chip">Racing TV</span><span class="chip">thatsagoal</span></div>
+          <div class="hz-quotes"><div class="quote">“treble” — Racing Post Punt Acca</div><div class="quote">“NAP” — thatsagoal</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Quart D&#x27;Espoir</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.67×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:9%"></i></span><span class="num">6% · fair 16.33</span><span class="lbl market">Market</span><span class="track market"><i style="width:14%"></i></span><span class="num">9% · best 11.00</span></div>
+          <div class="hz-tips"><span class="chip">thatsagoal</span></div>
+          <div class="hz-quotes"><div class="quote">“value e/w” — thatsagoal</div></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Zanoosh</b></div>
+          <div class="jn-meta">Post-race · 13 days ago</div>
+          <div class="jn-sum">Trainer delighted with her chasing debut jumping; handles both soft and nicer ground, with options open for Christmas.</div><div class="quote">“I was thrilled her her, absolutely delighted with the way she jumped,” — Colm Murphy</div>
+          <div class="pricenote"><a href="https://www.irishracing.com/news/murphy-thrilled-with-zanooshs-chasing-bow-at-punchestown/268808" rel="noopener" target="_blank">Irish Racing</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Zanoosh</b></div>
+          <div class="jn-meta">Post-race · 13 days ago</div>
+          <div class="jn-sum">Promising chase debut, jumped well; should improve at further than 2m, nicer ground helps her stay.</div><div class="quote">“I was thrilled her her, absolutely delighted with the way she jumped,” — Colm Murphy</div>
+          <div class="pricenote"><a href="https://overround.com/news/colm-murphy-delighted-with-star-mares-punchestown-return" rel="noopener" target="_blank">overround.com · Colm Murphy delighted with star mare&#x27;s Punchestown… | The Overround</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>La Note Verte</b></div>
+          <div class="jn-meta">Pre-race · 2 days ago</div>
+          <div class="jn-sum">Rider says she has taken to chasing well, though the drop in trip may not suit.</div><div class="quote">“has taken to chasing really well” — Paul Townend</div>
+          <div class="pricenote"><a href="https://blog.betway.com/horse-racing/paul-townend-kargese-headlines-my-four-sunday-rides-at-cork/" rel="noopener" target="_blank">Betway · Paul Townend</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+    <article class="card race-card" data-course="Kelso" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">2:10</span><span class="rc-course">Kelso</span>
+        <span class="tier">NH · 11 ran</span>
+        <span class="rc-flags"><span class="tag conflict">Experts vs model</span><span class="tag consensus">Consensus: Norman Fletcher</span></span>
+        <span class="rc-name">Tradesmen&#x27;s Plate Handicap Hurdle Race (Premier Handicap) (GBB Race)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Handlethekettle</span>
+            <span class="hz-value">price ÷ fair <span class="v good">3.04×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">23% · fair 4.28</span><span class="lbl market">Market</span><span class="track market"><i style="width:32%"></i></span><span class="num">8% · best 13.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Brookside La</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.49×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:91%"></i></span><span class="num">21% · fair 4.69</span><span class="lbl market">Market</span><span class="track market"><i style="width:61%"></i></span><span class="num">14% · best 7.00</span></div>
+          <div class="hz-tips"><span class="chip">Racing Post Punt Acca</span></div>
+          <div class="hz-quotes"><div class="quote">“treble” — Racing Post Punt Acca</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Norman Fletcher</span><span class="tag respect">Respect</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.63×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:54%"></i></span><span class="num">13% · fair 7.90</span><span class="lbl market">Market</span><span class="track market"><i style="width:85%"></i></span><span class="num">20% · best 5.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span><span class="chip">Racing Post Free Tips</span><span class="chip">racingahead</span></div>
+          <div class="hz-quotes"><div class="quote">“bold bid for hat-trick, 5lb claimer” — Racing Post Free Tips</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R4</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Indeevar Bleu</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.68×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:48%"></i></span><span class="num">11% · fair 8.77</span><span class="lbl market">Market</span><span class="track market"><i style="width:71%"></i></span><span class="num">17% · best 6.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R5</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Idem</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.69×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:30%"></i></span><span class="num">7% · fair 13.83</span><span class="lbl market">Market</span><span class="track market"><i style="width:45%"></i></span><span class="num">11% · best 9.50</span></div>
+          <div class="hz-tips"><span class="chip">freebets.com</span></div>
+          <div class="hz-quotes"><div class="quote">“each-way” — freebets.com</div></div>
+        </div>
+      </div>
+    </article>
+    <article class="card race-card" data-course="Huntingdon" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">2:20</span><span class="rc-course">Huntingdon</span>
+        <span class="tier">NH · 7 ran</span>
+        <span class="rc-flags"><span class="tag consensus">Consensus: La Luna Artista</span></span>
+        <span class="rc-name">Sky Bet Extra Places Handicap Hurdle Race (Challenger Two Mile Hurdle Series Qualifier)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">La Luna Artista</span><span class="tag respect">Respect</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.37×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">42% · fair 2.38</span><span class="lbl market">Market</span><span class="track market"><i style="width:73%"></i></span><span class="num">31% · best 3.25</span></div>
+          <div class="hz-tips"><span class="chip">Racing Post Punt Acca</span><span class="chip">racingahead</span></div>
+          <div class="hz-quotes"><div class="quote">“treble” — Racing Post Punt Acca</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Magna Victor</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.19×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:47%"></i></span><span class="num">20% · fair 5.03</span><span class="lbl market">Market</span><span class="track market"><i style="width:39%"></i></span><span class="num">17% · best 6.00</span></div>
+          <div class="hz-tips"><span class="chip">freebets.com</span></div>
+          <div class="hz-quotes"><div class="quote">“each-way” — freebets.com</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Paddockwood</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.43×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:34%"></i></span><span class="num">14% · fair 7.00</span><span class="lbl market">Market</span><span class="track market"><i style="width:79%"></i></span><span class="num">33% · best 3.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">tipmantips</span></div>
+          <div class="hz-quotes"><div class="quote">“NAP of the Day” — tipmantips</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R4</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Burano Murano</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.74×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:21%"></i></span><span class="num">9% · fair 10.88</span><span class="lbl market">Market</span><span class="track market"><i style="width:29%"></i></span><span class="num">12% · best 8.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+    </article>
+    <article class="card race-card" data-course="Cork" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">2:30</span><span class="rc-course">Cork</span>
+        <span class="tier">NH · 6 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">BAR 1 Betting Hilly Way Steeplechase (Grade 2)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Dinoblue</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.52×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">38% · fair 2.63</span><span class="lbl market">Market</span><span class="track market"><i style="width:65%"></i></span><span class="num">25% · best 4.00</span></div>
+          <div class="hz-tips"><span class="chip">Racing Post Punt Acca</span></div>
+          <div class="hz-quotes"><div class="quote">“one to consider” — Racing Post Punt Acca</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Kargese</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.83×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:73%"></i></span><span class="num">28% · fair 3.60</span><span class="lbl market">Market</span><span class="track market"><i style="width:87%"></i></span><span class="num">33% · best 3.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span><span class="chip">Barone Racing</span></div>
+          <div class="hz-quotes"><div class="quote">“NB” — Barone Racing</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Salvator Mundi</span>
+            <span class="hz-value">price ÷ fair <span class="v ">0.97×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:51%"></i></span><span class="num">19% · fair 5.14</span><span class="lbl market">Market</span><span class="track market"><i style="width:52%"></i></span><span class="num">20% · best 5.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R4</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Found A Fifty</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.39×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:25%"></i></span><span class="num">10% · fair 10.24</span><span class="lbl market">Market</span><span class="track market"><i style="width:65%"></i></span><span class="num">25% · best 4.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Kargese</b></div>
+          <div class="jn-meta">Pre-race · 3 days ago</div>
+          <div class="jn-sum">Arkle winner in super form at home; Cork&#x27;s flat track should suit this front-runner in the Hilly Way.</div><div class="quote">“I think the track will really suit Kargese - it&#x27;s a flat track, lots of jumping. She&#x27;s a front-running mare and she&#x27;s in super form at home.” — Patrick Mullins</div>
+          <div class="pricenote"><a href="https://www.sportinglife.com/racing/news/il-etait-temps-in-top-shape-ahead-of-tingle-creek-defence-proactif-set-for-debut-over-fences/235832" rel="noopener" target="_blank">sportinglife.com · Il Etait Temps in top shape ahead of Tingle Creek defence; Proactif set for debu</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Kargese</b></div>
+          <div class="jn-meta">Pre-race · yesterday</div>
+          <div class="jn-sum">Returning from a break since the Arkle; a tough task on her first run back, but yard expects her involved.</div><div class="quote">“This is a tough assignment against Dinoblue on her first run back but she still looks sure to be involved.” — Yard</div>
+          <div class="pricenote"><a href="https://wpmullins.com/cork-6th-december/" rel="noopener" target="_blank">Willie Mullins (runners)</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Dinoblue</b></div>
+          <div class="jn-meta">Pre-race · 3 days ago</div>
+          <div class="jn-sum">Very consistent mare but prone to an occasional bad run.</div><div class="quote">“She&#x27;s beat the boys at Grade One level in her time, but she does also just have a little howler in her locker every now and then.” — Patrick Mullins</div>
+          <div class="pricenote"><a href="https://www.sportinglife.com/racing/news/il-etait-temps-in-top-shape-ahead-of-tingle-creek-defence-proactif-set-for-debut-over-fences/235832" rel="noopener" target="_blank">sportinglife.com · Il Etait Temps in top shape ahead of Tingle Creek defence; Proactif set for debu</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Dinoblue</b></div>
+          <div class="jn-meta">Pre-race · yesterday</div>
+          <div class="jn-sum">Yard says she loves Cork and the conditions suit her well, and she is in good form.</div><div class="quote">“loves this track and the race conditions really suit.” — Yard</div>
+          <div class="pricenote"><a href="https://wpmullins.com/cork-6th-december/" rel="noopener" target="_blank">Willie Mullins (runners)</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+    <article class="card race-card" data-course="Kelso" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">2:45</span><span class="rc-course">Kelso</span>
+        <span class="tier">NH · 5 ran</span>
+        <span class="rc-flags"><span class="tag conflict">Experts vs model</span><span class="tag consensus">Consensus: Stride On</span></span>
+        <span class="rc-name">Paxtons Are No.1 For Kverneland Machinery Novices&#x27; Limited Handicap Steeple Chase (Registered As The Paris Pike Novices&#x27; Chase) (GBB Race)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Kado Sacree</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.81×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">45% · fair 2.21</span><span class="lbl market">Market</span><span class="track market"><i style="width:55%"></i></span><span class="num">25% · best 4.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Stride On</span><span class="tag respect">Respect</span>
+            <span class="hz-value">price ÷ fair <span class="v ">0.98×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:66%"></i></span><span class="num">30% · fair 3.33</span><span class="lbl market">Market</span><span class="track market"><i style="width:67%"></i></span><span class="num">31% · best 3.25</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">Racing Post Free Tips</span><span class="chip">freebets.com</span><span class="chip">racingahead</span><span class="chip">thatsagoal</span><span class="chip">tipmantips</span></div>
+          <div class="hz-quotes"><div class="quote">“NAP” — freebets.com</div><div class="quote">“NB” — thatsagoal</div><div class="quote">“Lucky 15” — tipmantips</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Welonlyhavedone</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.66×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:41%"></i></span><span class="num">19% · fair 5.27</span><span class="lbl market">Market</span><span class="track market"><i style="width:63%"></i></span><span class="num">29% · best 3.50</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span><span class="chip">freebets.com</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Stride On</b></div>
+          <div class="jn-meta">Stable tour · 26 Nov</div>
+          <div class="jn-sum">Needed chase debut; plenty to come in 3m novice handicap chases.</div><div class="quote">“It was his first run over fences and maybe he just needed the experience and the run.” — Michael Scudamore</div>
+          <div class="pricenote"><a href="https://www.attheraces.com/stable-tours/lucinda-russell-and-michael-scudamore-tour" rel="noopener" target="_blank">attheraces.com · Lucinda Russell and Michael Scudamore Tour | At The Races</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+    <article class="card race-card" data-course="Huntingdon" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">3:00</span><span class="rc-course">Huntingdon</span>
+        <span class="tier">NH · 6 ran</span>
+        <span class="rc-flags"><span class="tag conflict">Experts vs model</span><span class="tag consensus">Consensus: Lulamba</span></span>
+        <span class="rc-name">Sky Bet Peterborough Steeple Chase (Grade 2) (GBB Race)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Blueking d&#x27;Oroux</span><span class="tag pick">Pick</span>
+            <span class="hz-value">price ÷ fair <span class="v good">2.41×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:73%"></i></span><span class="num">44% · fair 2.28</span><span class="lbl market">Market</span><span class="track market"><i style="width:30%"></i></span><span class="num">18% · best 5.50</span></div>
+          <div class="hz-tips"><span class="chip">Racing TV</span></div>
+          <div class="hz-quotes"><div class="quote">“value vs Lulamba&#x27;s jumping/fitness” — Racing TV</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">JPR One</span>
+            <span class="hz-value">price ÷ fair <span class="v good">2.18×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:60%"></i></span><span class="num">36% · fair 2.75</span><span class="lbl market">Market</span><span class="track market"><i style="width:27%"></i></span><span class="num">17% · best 6.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Lulamba</span><span class="tag respect">Respect</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.14×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:13%"></i></span><span class="num">8% · fair 11.97</span><span class="lbl market">Market</span><span class="track market"><i style="width:100%"></i></span><span class="num">60% · best 1.67</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">freebets.com</span><span class="chip">racingahead</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R5</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Steel Ally</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.27×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:3%"></i></span><span class="num">2% · fair 44.98</span><span class="lbl market">Market</span><span class="track market"><i style="width:13%"></i></span><span class="num">8% · best 12.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Be Aware</b></div>
+          <div class="jn-meta">Post-race · 13 days ago</div>
+          <div class="jn-sum">Took the lead and jumped well; connections think he can win, though he needs to settle.</div><div class="quote">“It&#x27;s evident that he has an engine, so I&#x27;d like to think we can place him to win somewhere.” — Harry Skelton</div>
+          <div class="pricenote"><a href="https://www.starsportsbet.co.uk/harry-skelton-weekend-debrief-special-day-at-haydock/" rel="noopener" target="_blank">Star Sports · Harry Skelton</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Steel Ally</b></div>
+          <div class="jn-meta">Stable tour · 23 Nov</div>
+          <div class="jn-sum">Stepping up to 3m after Arkle; King George the dream.</div><div class="jn-meta">Target: King George</div><div class="quote">“We&#x27;re hoping he&#x27;ll be a three-mile chaser and the dream would be the King George, but we&#x27;ll take it one step at a time.” — Sam Thomas</div>
+          <div class="pricenote">&#x27;We really like him - he could be a Grade 1 horse masquerading in handicaps&#x27;  Racing Post · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Steel Ally</b></div>
+          <div class="jn-meta">Pre-race · 6 days ago</div>
+          <div class="jn-sum">Trainer aims him at the Peterborough Chase at Huntingdon; wants a stiff-ish stamina test and handles a quick track.</div><div class="jn-meta">Target: Sky Bet Peterborough Chase, Huntingdon, Sunday (date not given)</div><div class="quote">“He won over two-miles-three at Ascot last year so will definitely stay further and it is not a particularly stiff track in stamina terms, it is quite a speedy track which will suit him.” — Sam Thomas</div>
+          <div class="pricenote"><a href="https://www.irishracing.com/news/thomas-keen-to-get-steel-ally-started-in-peterborough/268938" rel="noopener" target="_blank">Irish Racing</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Lulamba</b></div>
+          <div class="jn-meta">Season · 29 Nov</div>
+          <div class="jn-sum">Jockey sees him as a King George candidate; Tingle Creek or Peterborough Chase lined up before a Boxing Day Kempton target.</div><div class="jn-meta">Target: King George VI Chase, Kempton Park, 26 Dec (Boxing Day)</div><div class="quote">“I think he really is a King George candidate, but we&#x27;re just desperate to get that run into him” — Nico de Boinville</div>
+          <div class="pricenote"><a href="https://www.irishracing.com/news/lulamba-could-be-the-perfect-gift-for-de-boinville-at-christmas/268916" rel="noopener" target="_blank">Irish Racing</a> · via Jake's dashboard</div>
+        </div>
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Lulamba</b></div>
+          <div class="jn-meta">Pre-race · yesterday</div>
+          <div class="jn-sum">Henderson says Lulamba is sharp and expects a much-improved jumping display in the Peterborough Chase before a King George tilt.</div><div class="jn-meta">Target: Sky Bet Peterborough Chase, Huntingdon (date not given); King George VI Chase</div><div class="quote">“He&#x27;s in very good order, I do think his jumping went a little questionable in the second half of last season but I&#x27;d like to think he&#x27;s pretty sharp now” — Nicky Henderson</div>
+          <div class="pricenote"><a href="https://www.irishracing.com/news/lulamba-puts-king-george-claims-on-the-line-at-huntingdon/269016" rel="noopener" target="_blank">Irish Racing</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+    <article class="card race-card" data-course="Cork" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">3:08</span><span class="rc-course">Cork</span>
+        <span class="tier">NH · 27 ran</span>
+        <span class="rc-flags"><span class="tag skip">Skip</span></span>
+        <span class="rc-name">BAR 1 Betting Handicap Hurdle</span>
+      </div>
+      <div class="rc-note">27-runner field with no convergence</div>
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Mystic Malina</span>
+            <span class="hz-value">price ÷ fair <span class="v good">2.14×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">43% · fair 2.34</span><span class="lbl market">Market</span><span class="track market"><i style="width:46%"></i></span><span class="num">20% · best 5.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Crowsatedappletart</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.79×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:15%"></i></span><span class="num">7% · fair 15.17</span><span class="lbl market">Market</span><span class="track market"><i style="width:19%"></i></span><span class="num">8% · best 12.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">River Vale</span>
+            <span class="hz-value">price ÷ fair <span class="v good">2.59×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:14%"></i></span><span class="num">6% · fair 15.82</span><span class="lbl market">Market</span><span class="track market"><i style="width:5%"></i></span><span class="num">2% · best 41.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R8</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Allo Al Khawaneej</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.25×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:7%"></i></span><span class="num">3% · fair 30.25</span><span class="lbl market">Market</span><span class="track market"><i style="width:31%"></i></span><span class="num">13% · best 7.50</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R15</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Macshadow Des Crai</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.17×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:4%"></i></span><span class="num">2% · fair 58.62</span><span class="lbl market">Market</span><span class="track market"><i style="width:23%"></i></span><span class="num">10% · best 10.00</span></div>
+          <div class="hz-tips"><span class="chip">Barone Racing</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+    </article>
+    <article class="card race-card" data-course="Kelso" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">3:15</span><span class="rc-course">Kelso</span>
+        <span class="tier">NH · 8 ran</span>
+        <span class="rc-flags"><span class="tag conflict">Experts vs model</span></span>
+        <span class="rc-name">Tamdhu Richard Landale Handicap Steeple Chase (GBB Race)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Hold The Serve</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.50×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">46% · fair 2.17</span><span class="lbl market">Market</span><span class="track market"><i style="width:66%"></i></span><span class="num">31% · best 3.25</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Doyen Du Bar</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.61×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:41%"></i></span><span class="num">19% · fair 5.27</span><span class="lbl market">Market</span><span class="track market"><i style="width:25%"></i></span><span class="num">12% · best 8.50</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Traprain Law</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.78×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:33%"></i></span><span class="num">16% · fair 6.44</span><span class="lbl market">Market</span><span class="track market"><i style="width:43%"></i></span><span class="num">20% · best 5.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span><span class="chip">Racing TV</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R7</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Spectacularsunrise</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.11×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:5%"></i></span><span class="num">2% · fair 40.01</span><span class="lbl market">Market</span><span class="track market"><i style="width:48%"></i></span><span class="num">22% · best 4.50</span></div>
+          <div class="hz-tips"><span class="chip">Racing Post Free Tips</span><span class="chip">racingahead</span></div>
+          <div class="hz-quotes"><div class="quote">“still well handicapped; two last-fence falls” — Racing Post Free Tips</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R8</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Brookie</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.11×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:1%"></i></span><span class="num">1% · fair 120.92</span><span class="lbl market">Market</span><span class="track market"><i style="width:16%"></i></span><span class="num">8% · best 13.00</span></div>
+          <div class="hz-tips"><span class="chip">Racing Post Punt Acca</span><span class="chip">freebets.com</span></div>
+          <div class="hz-quotes"><div class="quote">“one to consider” — Racing Post Punt Acca</div><div class="quote">“each-way” — freebets.com</div></div>
+        </div>
+      </div>
+    </article>
+    <article class="card race-card" data-course="Huntingdon" data-tipped="0">
+      <div class="rc-head">
+        <span class="rc-time">3:30</span><span class="rc-course">Huntingdon</span>
+        <span class="tier">NH · 11 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">Sky Bet, For The Fans Henrietta Knight Mares&#x27; Open National Hunt Flat Race (Listed Race) (GBB Race)</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Newbridge</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.83×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:30%"></i></span><span class="num">14% · fair 7.20</span><span class="lbl market">Market</span><span class="track market"><i style="width:36%"></i></span><span class="num">17% · best 6.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Nova Foresta</span>
+            <span class="hz-value">price ÷ fair <span class="v good">3.55×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:29%"></i></span><span class="num">14% · fair 7.33</span><span class="lbl market">Market</span><span class="track market"><i style="width:8%"></i></span><span class="num">4% · best 26.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Youlooklikeyourmum</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.42×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:28%"></i></span><span class="num">13% · fair 7.75</span><span class="lbl market">Market</span><span class="track market"><i style="width:20%"></i></span><span class="num">9% · best 11.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R5</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Soleretta</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.23×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:22%"></i></span><span class="num">10% · fair 9.57</span><span class="lbl market">Market</span><span class="track market"><i style="width:100%"></i></span><span class="num">45% · best 2.20</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+    </article>
+    <article class="card race-card" data-course="Cork" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">3:38</span><span class="rc-course">Cork</span>
+        <span class="tier">NH · 27 ran</span>
+        <span class="rc-flags"><span class="tag skip">Skip</span></span>
+        <span class="rc-name">BAR 1 Betting Novice Handicap Hurdle</span>
+      </div>
+      <div class="rc-note">27-runner field with no convergence</div>
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Lucky Valley</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.17×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">20% · fair 5.12</span><span class="lbl market">Market</span><span class="track market"><i style="width:85%"></i></span><span class="num">17% · best 6.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">The Eggler</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.88×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:30%"></i></span><span class="num">6% · fair 17.08</span><span class="lbl market">Market</span><span class="track market"><i style="width:34%"></i></span><span class="num">7% · best 15.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">God Help Us</span>
+            <span class="hz-value">price ÷ fair <span class="v good">2.35×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:29%"></i></span><span class="num">6% · fair 17.44</span><span class="lbl market">Market</span><span class="track market"><i style="width:12%"></i></span><span class="num">2% · best 41.00</span></div>
+          
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R4</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Tradonthebay</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.73×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:28%"></i></span><span class="num">6% · fair 17.90</span><span class="lbl market">Market</span><span class="track market"><i style="width:39%"></i></span><span class="num">8% · best 13.00</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R7</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Political Stance</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.41×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:26%"></i></span><span class="num">5% · fair 19.63</span><span class="lbl market">Market</span><span class="track market"><i style="width:64%"></i></span><span class="num">12% · best 8.00</span></div>
+          <div class="hz-tips"><span class="chip">Barone Racing</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>El Arco</b></div>
+          <div class="jn-meta">Pre-race · 12 days ago</div>
+          <div class="jn-sum">Tongue tie and blinkers retained for the 2.15pm Tramore handicap hurdle; a repeat of his last run could see him go close.</div><div class="quote">“He will be ridden by Jordan Gainford and is wearing the tongue tie and blinkers again.” — Yard</div>
+          <div class="pricenote"><a href="https://gordonelliottracing.com/tramore-24-11-2026/" rel="noopener" target="_blank">Gordon Elliott (runners)</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+    <article class="card race-card" data-course="Cork" data-tipped="1">
+      <div class="rc-head">
+        <span class="rc-time">11:55</span><span class="rc-course">Cork</span>
+        <span class="tier">NH · 6 ran</span>
+        <span class="rc-flags"></span>
+        <span class="rc-name">Irish Stallion Farms EBF Fillies Academy Hurdle</span>
+      </div>
+      
+      <div class="hz">
+        <div class="rk r1">R1</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Glenageary</span><span class="tag pick">Pick</span>
+            <span class="hz-value">price ÷ fair <span class="v good">1.61×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:100%"></i></span><span class="num">64% · fair 1.55</span><span class="lbl market">Market</span><span class="track market"><i style="width:62%"></i></span><span class="num">40% · best 2.50</span></div>
+          <div class="hz-tips"><span class="chip">thatsagoal</span></div>
+          <div class="hz-quotes"><div class="quote">“NB” — thatsagoal</div></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R2</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Zephyrus Power</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.53×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:21%"></i></span><span class="num">14% · fair 7.07</span><span class="lbl market">Market</span><span class="track market"><i style="width:41%"></i></span><span class="num">27% · best 3.75</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Expert View</span><span class="chip">Barone Racing</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div>
+      <div class="hz">
+        <div class="rk">R3</div>
+        <div>
+          <div class="hz-top"><span class="hz-name">Media Star</span>
+            <span class="hz-value">price ÷ fair <span class="v poor">0.29×</span></span></div>
+          <div class="bars"><span class="lbl model">Model</span><span class="track model"><i style="width:10%"></i></span><span class="num">7% · fair 14.80</span><span class="lbl market">Market</span><span class="track market"><i style="width:35%"></i></span><span class="num">23% · best 4.33</span></div>
+          <div class="hz-tips"><span class="chip ctx">ATR Watch Out For</span></div>
+          <div class="hz-quotes"></div>
+        </div>
+      </div><div class="jake-notes">
+        <div class="jn">
+          <div class="jn-head"><span class="chip jn-chip">Stable note</span> <b>Glenageary</b></div>
+          <div class="jn-meta">Pre-race · yesterday</div>
+          <div class="jn-sum">Needs to improve jumping; Cork&#x27;s flat track is seen as her better chance after a disappointing debut.</div><div class="quote">“if she improves her jumping technique, this flat track will give her a better chance.” — Yard</div>
+          <div class="pricenote"><a href="https://wpmullins.com/cork-6th-december/" rel="noopener" target="_blank">Willie Mullins (runners)</a> · via Jake's dashboard</div>
+        </div></div>
+    </article>
+
+  
+
+  <h2 id="records">Source records</h2>
+    <div class="card"><table>
+      <thead><tr><th>Source</th><th>Picks</th><th>Won</th><th>ROI · SP</th><th>ROI · BSP</th></tr></thead>
+      <tbody><tr><td>ATR Expert View</td><td class='small'>1526</td><td>26%</td><td class="neg">-19%</td><td class="neg">-8%</td></tr><tr><td>ATR Verdict</td><td class='small'>726</td><td>28%</td><td class="neg">-9%</td><td class="pos">+9%</td></tr><tr><td>RP NAPs</td><td class='small'>587</td><td>24%</td><td class="neg">-13%</td><td class="pos">+2%</td></tr><tr><td>ATR Watch Out For</td><td class='small'>585</td><td>18%</td><td class="neg">-21%</td><td class="neg">-10%</td></tr><tr><td>Hugh Taylor</td><td class='small'>111</td><td>18%</td><td class="neg">-43%</td><td class="neg">-5%</td></tr><tr><td>Ruby Walsh</td><td class='small'>108</td><td>22%</td><td class="neg">-18%</td><td class="neg">-24%</td></tr><tr><td>Timeform</td><td class='small'>59</td><td>39%</td><td class="pos">+48%</td><td class="pos">+113%</td></tr><tr><td>Neil Morrice</td><td class='small'>55</td><td>24%</td><td class="neg">-25%</td><td class="neg">-19%</td></tr><tr><td>getyourtipsout</td><td class='small'>39</td><td>36%</td><td class="pos">+10%</td><td class="small">—</td></tr><tr><td>Matt Chapman</td><td class='small'>28</td><td>21%</td><td class="neg">-23%</td><td class="neg">-22%</td></tr><tr><td>thatsagoal</td><td class='small'>25</td><td>56%</td><td class="pos">+69%</td><td class="small">—</td></tr><tr><td>Andy Newton</td><td class='small'>22</td><td>18%</td><td class="neg">-48%</td><td class="neg">-100%</td></tr><tr><td>Laurent Barbarin</td><td class='small'>20</td><td>20%</td><td class="neg">-36%</td><td class="small">—</td></tr><tr><td>Jon Vine</td><td class='small'>19</td><td>5%</td><td class="neg">-88%</td><td class="small">—</td></tr><tr><td>freebets.com</td><td class='small'>18</td><td>11%</td><td class="neg">-69%</td><td class="small">—</td></tr><tr><td>Charlie McCann</td><td class='small'>16</td><td>25%</td><td class="neg">-38%</td><td class="neg">-45%</td></tr><tr><td>Hollywoodbets</td><td class='small'>16</td><td>25%</td><td class="pos">+2%</td><td class="small">—</td></tr><tr><td>Betfred Insights</td><td class='small'>15</td><td>13%</td><td class="neg">-75%</td><td class="neg">-73%</td></tr><tr><td>Steve Mullington</td><td class='small'>15</td><td>33%</td><td class="pos">+10%</td><td class="pos">+21%</td></tr><tr><td>tipmantips</td><td class='small'>14</td><td>29%</td><td class="pos">+4%</td><td class="small">—</td></tr><tr><td>Alan Marron</td><td class='small'>12</td><td>33%</td><td class="neg">-10%</td><td class="small">—</td></tr><tr><td>William Hill</td><td class='small'>12</td><td>33%</td><td class="neg">-13%</td><td class="neg">-31%</td></tr><tr><td>Andy Clark</td><td class='small'>10</td><td>40%</td><td class="neg">-2%</td><td class="small">—</td></tr><tr><td>Thats A Goal ITV tips</td><td class='small'>10</td><td>20%</td><td class="neg">-41%</td><td class="small">—</td></tr></tbody></table>
+      <div class="note">Level-stake win bets on every settled pick since April 2026. Under ~100 picks these swing wildly — read as colour, not proof.</div>
+    </div>
+
+  <h2>How to read this</h2>
+  <div class="card legend"><ul>
+    <li><b>Picks</b>: a screen, not a recommendation. Model rank 1 or 2, best price at least 1.10× the model's fair price, and backing that counts. At most 3, one per race. The rule has not been forward-tested.</li>
+    <li><span class="chip">Solid chips</span> count as backing. <span class="chip ctx">Outlined chips</span> are shown for reading only. ATR's race-by-race guides tip almost every race and track the favourite, and one paper's nap on its own is weak. <span class="chip star">★ Gold</span> marks a trusted judge.</li>
+    <li><b>Respected</b>: backed by people who count and rated by the model, but not a pick. The reason is shown under each one, usually that the price is too short.</li>
+    <li><span style="color:var(--model)">■</span> <b>Model</b> vs <span style="color:var(--market)">■</span> <b>Market</b>: the model's win chance against the chance implied by the best price, on one scale per race.</li>
+    <li><span class="chip trainer">Trainer</span> notes are the trainer talking about their own runner: worth reading for tone, never counted as a tip.</li>
+    <li><span class="chip jn-chip">Stable note</span> comes from Jake's dashboard (stable tours, trainer and stewards' comments), credited to the original source. Reading only, never counted.</li>
+    <li><b>Price ÷ fair</b> = best price ÷ model fair price. Green is 1.10× or better.</li>
+    <li><b>Skip</b>: the tipsters are split and the model is unsure, or it's a big field with no agreement.</li>
+  </ul></div>
+  <footer>Generated 2026-12-06T07:27:00.050827Z · advisory only, never feeds the model</footer>
+</main>
+<script>
+(function(){
+  var course = 'all', tippedOnly = true;
+  function apply(){
+    document.querySelectorAll('.race-card').forEach(function(c){
+      var ok = (course === 'all' || c.dataset.course === course) && (!tippedOnly || c.dataset.tipped === '1');
+      c.style.display = ok ? '' : 'none';
+    });
+    var shown = document.querySelectorAll('.race-card:not([style*="none"])').length;
+    var n = document.getElementById('race-count'); if (n) n.textContent = shown;
+  }
+  document.querySelectorAll('[data-course-btn]').forEach(function(b){
+    b.addEventListener('click', function(){
+      course = b.dataset.courseBtn;
+      document.querySelectorAll('[data-course-btn]').forEach(function(x){ x.classList.toggle('on', x === b); });
+      apply();
+    });
+  });
+  var t = document.getElementById('tipped-toggle');
+  if (t) t.addEventListener('click', function(){ tippedOnly = !tippedOnly; t.classList.toggle('on', tippedOnly);
+    t.textContent = tippedOnly ? 'Races with backing' : 'All races'; apply(); });
+  apply();
+})();
+</script>
+</body></html>
